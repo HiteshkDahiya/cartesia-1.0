@@ -4,7 +4,7 @@
 
 | Path | TTFA |
 |---|---|
-| Your current: Client → Backend → Cartesia (ffplay) | ~300 ms |
+| Basic: Client → Backend → Cartesia (ffplay) | ~300 ms |
 | SSE hybrid: Client → Backend SSE → Cartesia | ~150–180 ms |
 | **Browser direct: Browser → Cartesia (access token)** | **~40–90 ms** |
 
@@ -42,14 +42,33 @@ Cartesia's **access token system** solves this:
 
 ## Files
 
-```
-main.py       — FastAPI backend
-  /token      → issues short-lived access token (uses your API key server-side)
-  /stream-sse → SSE streaming endpoint (middle-ground option, no browser WS needed)
-  /stream     → original ffplay endpoint (kept for reference)
+main.py — FastAPI backend
 
-client.html   — Browser client (browser-direct WebSocket, Web Audio API)
-```
+  /token
+    → issues short-lived Cartesia access tokens
+    → API key remains server-side only
+
+  /stream-sse
+    → SSE-based streaming endpoint
+    → alternative architecture where backend forwards audio chunks to client
+
+  /stream
+    → legacy ffplay-based streaming endpoint
+    → kept for reference/testing
+
+
+src/
+
+  App.jsx / CartesiaTTS.jsx
+    → React/Vite frontend UI
+
+  useCartesiaTTS.js
+    → browser-direct Cartesia WebSocket streaming
+    → handles token fetching, realtime audio streaming,
+      playback scheduling, metrics, and TTFA optimizations
+
+  cartesia.config.js
+    → shared frontend configuration
 
 ---
 
@@ -74,10 +93,13 @@ CARTESIA_API_KEY=your_key_here
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 4. Open the browser client
+### Run the frontend (Vite React)
 
-Open `client.html` in a browser.  
-Click **Get Access Token** → click **Speak**.
+Start the Vite development server:
+
+```bash
+npm install
+npm run dev
 
 ---
 
@@ -112,9 +134,13 @@ Without this, any caller can mint tokens. Add it before going live.
 
 ### 3. Secure client-server communication
 
-- Use HTTPS for the backend in production (Nginx + TLS, or a platform like Railway/Fly.io)
-- Set `allow_origins` in CORS to your actual frontend domain, not `"*"`
-- The token endpoint should only be callable by authenticated users of your app
+Current implementation is intended for local development/testing.
+
+Before deploying to production:
+
+- restrict CORS origins to your frontend domain
+- use HTTPS
+- avoid exposing unrestricted `/token` access
 
 ---
 
@@ -126,7 +152,7 @@ Without this, any caller can mint tokens. Add it before going live.
 | Conversation session | 300–600 s |
 | Long-running UI session | 1800 s + auto-refresh |
 
-The client HTML auto-refreshes the token 10 s before expiry.
+The React/Vite frontend automatically refreshes the access token 10 seconds before expiry inside `useCartesiaTTS.js`.
 
 ---
 
