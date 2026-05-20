@@ -1,0 +1,213 @@
+/* ── CartesiaTTS.module.css ─────────────────────────────────────────────────── */
+
+/* Page layout */
+.page {
+  min-height: 100vh;
+  background: #0f1117;
+  color: #e2e8f0;
+  padding: 2rem;
+  font-family: "IBM Plex Mono", "Fira Code", "Courier New", monospace;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  margin-bottom: 1.75rem;
+}
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #a3e635;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.2rem;
+}
+.subtitle {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+/* Cards */
+.card {
+  background: #1a1d2e;
+  border: 1px solid #2a2d42;
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+}
+.cardTitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-bottom: 0.9rem;
+}
+
+/* Form fields */
+.fieldLabel {
+  display: block;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-bottom: 0.35rem;
+}
+.input,
+.textarea {
+  width: 100%;
+  background: #0f1117;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+  font-family: inherit;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.15s;
+  outline: none;
+}
+.input:focus,
+.textarea:focus {
+  border-color: #a3e635;
+}
+.textarea {
+  height: 96px;
+  resize: vertical;
+}
+
+/* Button row */
+.row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.btnPrimary,
+.btnSecondary,
+.btnGhost {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btnPrimary:active,
+.btnSecondary:active {
+  transform: scale(0.97);
+}
+.btnPrimary {
+  background: #a3e635;
+  color: #0f1117;
+}
+.btnPrimary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btnSecondary {
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+}
+.btnSecondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btnGhost {
+  background: transparent;
+  color: #475569;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+}
+.btnGhost:hover {
+  color: #94a3b8;
+}
+
+/* Status row */
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.statusText {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Status dot */
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #334155;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot_idle      { background: #334155; }
+.dot_done      { background: #a3e635; }
+.dot_connecting,
+.dot_sending,
+.dot_receiving { background: #facc15; animation: pulse 1s ease-in-out infinite; }
+.dot_error     { background: #f87171; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* Metrics strip */
+.metrics {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.metric {
+  background: #0f1117;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  min-width: 110px;
+}
+.metricGreen {
+  border-color: #365314;
+  background: #1a2e0a;
+}
+.metricVal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #a3e635;
+  line-height: 1;
+}
+.metricLbl {
+  font-size: 0.68rem;
+  color: #475569;
+  margin-top: 0.25rem;
+}
+
+/* Log panel */
+.logHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.log {
+  font-family: inherit;
+  font-size: 0.75rem;
+  background: #0f1117;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  height: 180px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.logLine { display: block; }
+.log_info  { color: #475569; }
+.log_ok    { color: #a3e635; }
+.log_warn  { color: #facc15; }
+.log_error { color: #f87171; }
