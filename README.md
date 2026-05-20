@@ -100,7 +100,7 @@ Start the Vite development server:
 ```bash
 npm install
 npm run dev
-
+```
 ---
 
 ## Prerequisites (Cartesia grants system)
